@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beck — Job Application Intelligence for Singapore</title>
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: #0e1b2d;
+        --panel-2: #14243c;
+        --text: #eef4ff;
+        --muted: #8fa6c5;
+        --accent: #33d4c6;
+        --accent-2: #7b8cff;
+        --warn: #ffca5a;
+        --danger: #ff6f91;
+        --border: rgba(255,255,255,0.09);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: radial-gradient(circle at top left, #13253e, var(--bg) 55%);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        padding: 32px 0 24px;
+        align-items: center;
+      }
+      .hero-card, .panel {
+        background: rgba(14, 27, 45, 0.9);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      }
+      .hero-card { padding: 28px; }
+      .tag {
+        display: inline-flex;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(51, 212, 198, 0.16);
+        color: var(--accent);
+        font-size: 0.84rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 14px 0 12px; }
+      .lead { font-size: 1.04rem; color: var(--muted); max-width: 650px; }
+      .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+      .btn {
+        display: inline-block;
+        border: none;
+        border-radius: 999px;
+        padding: 12px 16px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: white; }
+      .btn-secondary { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); }
+      .score-stack {
+        display: grid;
+        gap: 14px;
+      }
+      .score-card {
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, var(--panel-2), var(--panel));
+        border: 1px solid var(--border);
+      }
+      .score-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      .score-value { font-size: 1.5rem; font-weight: 800; }
+      .score-label { color: var(--muted); font-size: 0.95rem; }
+      .bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 8px; }
+      .fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      .panel { padding: 20px; }
+      .panel h3 { margin-top: 0; margin-bottom: 8px; }
+      .bullet { margin: 8px 0; color: var(--muted); }
+      .muted { color: var(--muted); }
+      .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .pill { padding: 7px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--text); font-size: 0.86rem; }
+      .insight { margin-top: 10px; padding: 12px 14px; border-left: 3px solid var(--warn); background: rgba(255,202,90,0.1); border-radius: 8px; }
+      .table {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .table .row {
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.04);
+      }
+      .switcher { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+      .chip {
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.05);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      .chip.active { background: rgba(51, 212, 198, 0.18); color: var(--accent); border-color: rgba(51, 212, 198, 0.35); }
+      .footer { padding: 18px 0 30px; color: var(--muted); font-size: 0.92rem; }
+      .voice-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+      .voice-status {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.04);
+        color: var(--muted);
+      }
+      .transcript-card {
+        margin-top: 14px;
+        padding: 14px;
+        border-radius: 16px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid var(--border);
+      }
+      .transcript-box { margin-top: 8px; color: var(--text); }
+      @media (max-width: 900px) {
+        .hero, .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <section class="hero">
+        <div class="hero-card">
+          <div class="tag">Future of Work • POC</div>
+          <h1>Beck helps Singapore candidates understand whether an application is worth submitting.</h1>
+          <p class="lead">
+            This concept replaces a generic resume score with a clearer, localized view of parseability, recruiter fit, and application practicality for Singapore roles.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#experience">View prototype</a>
+            <a class="btn btn-secondary" href="#scoring">See scoring model</a>
+          </div>
+        </div>
+
+        <div class="score-stack">
+          <div class="score-card">
+            <div class="score-top">
+              <div>
+                <div class="score-label">ATS Readiness</div>
+                <div class="score-value" id="atsScore">74/100</div>
+              </div>
+              <div class="score-label">Machine-readable</div>
+            </div>
+            <div class="bar"><div class="fill" style="width:74%"></div></div>
+          </div>
+
+          <div class="score-card">
+            <div class="score-top">
+              <div>
+                <div class="score-label">SG Recruiter Fit</div>
+                <div class="score-value" id="sgScore">68/100</div>
+              </div>
+              <div class="score-label">Human-recruiter view</div>
+            </div>
+            <div class="bar"><div class="fill" style="width:68%"></div></div>
+          </div>
+
+          <div class="score-card">
+            <div class="score-top">
+              <div>
+                <div class="score-label">Recruiter Readability</div>
+                <div class="score-value" id="readabilityScore">71/100</div>
+              </div>
+              <div class="score-label">Fast scan</div>
+            </div>
+            <div class="bar"><div class="fill" style="width:71%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="grid">
+        <div class="panel">
+          <h3>What the current experience lacks</h3>
+          <div class="bullet">• No clear ATS score explanation</div>
+          <div class="bullet">• No visible breakdown of what passed or failed</div>
+          <div class="bullet">• No separation between machine parsing and recruiter persuasion</div>
+          <div class="bullet">• No Singapore-localized guidance for local qualifications and job-board conventions</div>
+          <div class="insight">
+            This prototype shows how the product can explain why a candidate may be stronger for an internship or junior role than for a mid-level one.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Suggested role fit</h3>
+          <div class="switcher" id="roleSwitcher">
+            <button class="chip active" data-role="graduate">Graduate</button>
+            <button class="chip" data-role="junior">Junior</button>
+            <button class="chip" data-role="mid">Mid-level</button>
+          </div>
+          <div class="pill-row">
+            <span class="pill">Internship evidence</span>
+            <span class="pill">Project proof</span>
+            <span class="pill">Local qualification fit</span>
+          </div>
+          <div class="insight" id="roleMessage">
+            Your application appears stronger for graduate and junior roles. Add more role-specific proof before applying to mid-level postings.
+          </div>
+        </div>
+      </section>
+
+      <section id="scoring" class="panel" style="margin-top:18px;">
+        <h3>Singapore-localized scoring model</h3>
+        <div class="table">
+          <div class="row"><strong>ATS Readiness Score</strong><br><span class="muted">Machine-oriented. Measures parseability, keyword alignment, and basic structure.</span></div>
+          <div class="row"><strong>SG Recruiter Fit Score</strong><br><span class="muted">Human-oriented. Measures recruiter relevance, evidence strength, and practical fit for Singapore hiring.</span></div>
+        </div>
+
+        <div class="grid" style="margin-top: 16px;">
+          <div>
+            <h4>What improves the score</h4>
+            <div class="bullet">• Clear section headings and plain text formatting</div>
+            <div class="bullet">• Job-specific skills and tools from the description</div>
+            <div class="bullet">• Evidence of internships, projects, portfolios, or attachments</div>
+            <div class="bullet">• Relevance to local qualifications and role type</div>
+          </div>
+          <div>
+            <h4>What hurts the score</h4>
+            <div class="bullet">• Tables, graphics or overly designed formatting</div>
+            <div class="bullet">• Missing keywords or weak role alignment</div>
+            <div class="bullet">• Vague claims without proof</div>
+            <div class="bullet">• Applying to a role level that does not match the candidate’s evidence</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:18px;">
+        <h3>中文语音助手</h3>
+        <p class="muted">
+          用中文口语描述你的简历需求，系统会听取你的需求并用中文回复建议。这个原型展示了一个双向语音体验，适合未来的求职助手场景。
+        </p>
+        <div class="voice-controls">
+          <button id="startVoice" class="btn btn-primary">开始对话</button>
+          <button id="stopVoice" class="btn btn-secondary">停止</button>
+          <button id="resetVoice" class="btn btn-secondary">重置</button>
+        </div>
+        <div id="voiceStatus" class="voice-status">点击“开始对话”后，说出你的简历需求，例如：“我想提升我的简历，适合申请新加坡的数据分析岗位”。</div>
+        <div class="transcript-card">
+          <div><strong>你说：</strong><div id="userTranscript" class="transcript-box">暂无输入</div></div>
+          <div style="margin-top: 10px;"><strong>助手：</strong><div id="assistantTranscript" class="transcript-box">我会根据你的要求给出简历建议。</div></div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:18px;">
+        <h3>Example feedback message</h3>
+        <p class="muted">
+          “Your resume may be hard for ATS tools to parse. This job description does not strongly match your current keywords. A Singapore recruiter may need clearer evidence of your project or internship experience. Your application appears stronger for junior or entry-level roles than for mid-level roles. Add more job-specific proof before applying.”
+        </p>
+      </section>
+
+      <div class="footer">
+        Netlify-ready static prototype • no build step required
+      </div>
+    </div>
+
+    <script>
+      const roleData = {
+        graduate: {
+          ats: 74,
+          sg: 68,
+          readability: 71,
+          message: 'Your application appears stronger for graduate and junior roles. Add more role-specific proof before applying to mid-level postings.'
+        },
+        junior: {
+          ats: 79,
+          sg: 74,
+          readability: 76,
+          message: 'This role looks plausible for a junior application. Strengthen the skills section and add one more project or internship proof point.'
+        },
+        mid: {
+          ats: 66,
+          sg: 61,
+          readability: 64,
+          message: 'The current application is weaker for mid-level hiring. Show broader scope, stronger measurable results, and clearer role relevance.'
+        }
+      };
+
+      document.querySelectorAll('.chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          const role = chip.dataset.role;
+          const data = roleData[role];
+          document.getElementById('atsScore').textContent = data.ats + '/100';
+          document.getElementById('sgScore').textContent = data.sg + '/100';
+          document.getElementById('readabilityScore').textContent = data.readability + '/100';
+          document.getElementById('roleMessage').textContent = data.message;
+          document.querySelectorAll('.fill').forEach((bar, idx) => {
+            const values = [data.ats, data.sg, data.readability];
+            bar.style.width = values[idx] + '%';
+          });
+        });
+      });
+
+      const startVoiceBtn = document.getElementById('startVoice');
+      const stopVoiceBtn = document.getElementById('stopVoice');
+      const resetVoiceBtn = document.getElementById('resetVoice');
+      const voiceStatus = document.getElementById('voiceStatus');
+      const userTranscript = document.getElementById('userTranscript');
+      const assistantTranscript = document.getElementById('assistantTranscript');
+
+      const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+
+      if (SpeechRecognitionCtor) {
+        recognition = new SpeechRecognitionCtor();
+        recognition.lang = 'zh-CN';
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        recognition.onstart = () => {
+          voiceStatus.textContent = '正在聆听…请用中文说出你的简历需求。';
+        };
+
+        recognition.onresult = (event) => {
+          const transcript = Array.from(event.results)
+            .filter((result) => result.isFinal)
+            .map((result) => result[0].transcript)
+            .join('');
+
+          if (transcript) {
+            userTranscript.textContent = transcript;
+            const reply = createVoiceReply(transcript);
+            assistantTranscript.textContent = reply;
+            voiceStatus.textContent = '已收到你的要求，正在给出建议。';
+            speak(reply);
+          }
+        };
+
+        recognition.onerror = (event) => {
+          voiceStatus.textContent = '语音识别遇到问题：' + event.error;
+        };
+
+        recognition.onend = () => {
+          voiceStatus.textContent = '对话已结束。你可以再次点击“开始对话”。';
+        };
+      } else {
+        voiceStatus.textContent = '当前浏览器不支持语音识别，请使用 Chrome 或 Edge。';
+      }
+
+      function createVoiceReply(text) {
+        const normalized = text.toLowerCase();
+        if (normalized.includes('简历') || normalized.includes('resume')) {
+          return '我建议你把简历的项目经历和实习经历放到最前面，并用更明确的岗位关键词来匹配目标职位。';
+        }
+        if (normalized.includes('数据分析') || normalized.includes('analysis')) {
+          return '对于数据分析岗位，建议突出 Excel、SQL、Python、Tableau 或 Power BI 的实际使用案例。';
+        }
+        if (normalized.includes('实习') || normalized.includes('intern')) {
+          return '如果你正在申请实习岗位，建议重点展示课程项目、校内项目、兼职经历和可验证成果。';
+        }
+        if (normalized.includes('转行') || normalized.includes('career')) {
+          return '如果你在转行，建议用“相关技能 + 项目证据”来重塑你的经历，让招聘方更容易理解你的迁移路径。';
+        }
+        return '我建议你先明确目标岗位，再强调和岗位最相关的技能、项目和成果。';
+      }
+
+      function speak(text) {
+        if (!('speechSynthesis' in window)) {
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-CN';
+        utterance.rate = 1;
+        window.speechSynthesis.speak(utterance);
+      }
+
+      startVoiceBtn.addEventListener('click', () => {
+        if (!recognition) {
+          voiceStatus.textContent = '当前浏览器不支持语音功能。';
+          return;
+        }
+        try {
+          recognition.start();
+        } catch (error) {
+          voiceStatus.textContent = '语音已在运行，请稍后再试。';
+        }
+      });
+
+      stopVoiceBtn.addEventListener('click', () => {
+        if (recognition) {
+          recognition.stop();
+        }
+        window.speechSynthesis.cancel();
+      });
+
+      resetVoiceBtn.addEventListener('click', () => {
+        userTranscript.textContent = '暂无输入';
+        assistantTranscript.textContent = '我会根据你的要求给出简历建议。';
+        voiceStatus.textContent = '已重置。点击“开始对话”后再试。';
+        window.speechSynthesis.cancel();
+      });
+    </script>
+  </body>
+</html>
